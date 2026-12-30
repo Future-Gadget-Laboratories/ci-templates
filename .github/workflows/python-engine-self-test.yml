@@ -18,6 +18,7 @@ jobs:
     uses: ./.github/workflows/python-engine-build-test.yml
     with:
       engine_dir: python-self-test
+      runs-on: '["ubuntu-latest"]'
 
   with-python-3-13:
     name: python-version 3.13
@@ -25,3 +26,4 @@ jobs:
     with:
       engine_dir: python-self-test
       python-version: "3.13"
+      runs-on: '["ubuntu-latest"]'

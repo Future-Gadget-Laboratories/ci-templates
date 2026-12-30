@@ -19,13 +19,20 @@ on:
         required: false
         type: string
         default: ""
+      runs-on:
+        description: >-
+          JSON array of runner labels, for example '["ubuntu-latest"]'.
+          Defaults to '["self-hosted","self-hosted-ci"]'.
+        required: false
+        type: string
+        default: '["self-hosted","self-hosted-ci"]'
 
 permissions:
   contents: read
 
 jobs:
   build-test:
-    runs-on: [self-hosted, self-hosted-ci]
+    runs-on: ${{ fromJSON(inputs.runs-on) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

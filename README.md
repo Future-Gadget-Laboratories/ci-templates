@@ -88,11 +88,16 @@ jobs:
 
 The workflow grants `contents: read` only. Same-run artifact upload does not use `actions: write`, so a caller that grants only `contents: read` still works. Job timeout and concurrency are unchanged from v1.0.0: no `timeout-minutes` (the 360-minute default) and no concurrency group.
 
+Optional `runs-on` (string, default `'["self-hosted","self-hosted-ci"]'`):
+
+- Pass a JSON array of runner labels, for example `'["ubuntu-latest"]'`. Because `workflow_call` inputs have no array type, the value is a JSON string passed only to the job's `runs-on` via `fromJSON` (never interpolated into a shell script).
+- Omit it to keep the current self-hosted labels (`[self-hosted, self-hosted-ci]`).
+
 When `python-version` is empty the artifact name is `dist-<engine_dir>`. When it is set, the name is `dist-<engine_dir>-py<python-version>`.
 
 `gates.yml` does not take `python-version`. It does not run Python.
 
-On every push, `python-engine-self-test.yml` calls the build-test workflow twice against the `python-self-test` fixture: once with `python-version` omitted and once with `3.13`.
+On every push, `python-engine-self-test.yml` calls the build-test workflow twice against the `python-self-test` fixture: once with `python-version` omitted and once with `3.13`. Both calls pass `runs-on: '["ubuntu-latest"]'` so only the self-test runs on GitHub-hosted `ubuntu-latest`.
 
 ### `release-python-engine.yml`
 On a `v*` tag, rebuild the engine wheel and attach `dist/*` to a GitHub

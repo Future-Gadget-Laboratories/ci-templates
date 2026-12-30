@@ -12,4 +12,5 @@ Not tagged. The tag is a maintainer decision; this change only prepares the note
 - The reusable workflows do not request `actions: write`. Build-test keeps `contents: read` only, which is enough for checkout and the same-run artifact upload.
 - They do not set `timeout-minutes`, so the 360-minute job default stays in place.
 - They do not set a concurrency group. A calling workflow is not cancelled by another caller.
-- `python-engine-self-test.yml` calls the build-test workflow twice on push: once with `python-version` omitted and once with `3.13`, using the `python-self-test` fixture.
+- `python-engine-build-test.yml` takes an optional `runs-on` string containing a JSON array of runner labels, for example `'["ubuntu-latest"]'`. The default is `'["self-hosted","self-hosted-ci"]'`, so callers that omit it keep the current self-hosted labels. The input is passed only to `runs-on` via `fromJSON` and is not interpolated into any shell script.
+- `python-engine-self-test.yml` calls the build-test workflow twice on push: once with `python-version` omitted and once with `3.13`, using the `python-self-test` fixture. Both calls pass `runs-on: '["ubuntu-latest"]'` so only the self-test runs on GitHub-hosted `ubuntu-latest`.
